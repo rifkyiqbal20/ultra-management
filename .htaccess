@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Pastikan folder project kamu benar. 
+    # Jika di htdocs/ultra_management, maka tulis /ultra_management/
+    RewriteBase /ultra_management/
+
+    # Jangan ubah request jika file/folder aslinya memang ada (seperti gambar/css)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Arahkan sisanya ke index.php dan simpan alamatnya di variabel 'url'
+    RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+</IfModule>
